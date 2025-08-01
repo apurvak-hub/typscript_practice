@@ -1,0 +1,21 @@
+{
+  "name": "typscript_practice",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apurvak-hub/typscript_practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/apurvak-hub/typscript_practice/issues"
+  },
+  "homepage": "https://github.com/apurvak-hub/typscript_practice#readme",
+  "description": ""
+}

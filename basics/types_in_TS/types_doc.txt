@@ -1,0 +1,347 @@
+Here's a **visual flow chart** that organizes **TypeScript types** clearly, showing how they relate and where to use them:
+
+---
+
+### 🌐 **TypeScript Types Flow Chart**
+
+```plaintext
+                  ┌────────────────────────┐
+                  │    TypeScript Types    │
+                  └─────────┬──────────────┘
+                            │
+    ┌───────────────────────┼────────────────────────┐
+    │                       │                        │
+    ▼                       ▼                        ▼
+Primitive Types       Special Types             Object Types
+(String, Number,      (Any, Unknown,           (Object, Array,
+Boolean, Null,        Void, Never)              Tuple, Enum)
+Undefined)                                        
+    │                       │                        │
+    ▼                       ▼                        ▼
+    Use for                Use for                  Use for
+  basic values       flexible or empty        structured data
+ like name, age      return types, error      like users, lists,
+ or flags            handling, unknown        roles, etc.
+
+                            │
+                            ▼
+                       Custom Types
+                 (Type Alias, Interface)
+                            │
+                            ▼
+                     Define structure of
+                   objects or reusable types
+
+                            │
+         ┌──────────────────┼──────────────────┐
+         ▼                  ▼                  ▼
+   Union Types         Intersection Types   Function Types
+  (A | B)              (A & B)              (params: type) => returnType
+Allows multiple        Combine types         Type-safe functions
+possible types         together               and methods
+
+```
+
+---
+
+### ✅ Real-World Analogy (Quick View)
+
+| Category         | Example                    | Used For                                     |                         |
+| ---------------- | -------------------------- | -------------------------------------------- | ----------------------- |
+| **Primitive**    | `string`, `number`         | Basic values (text, number, etc.)            |                         |
+| **Special**      | `any`, `unknown`, `void`   | Flexible or unknown data, return types       |                         |
+| **Object**       | `object`, `array`, `tuple` | Structured data                              |                         |
+| **Enum**         | `enum Role { Admin }`      | Predefined constants                         |                         |
+| **Custom**       | `type`, `interface`        | Reusable models                              |                         |
+| **Union**        | \`string                   | number\`                                     | Multiple possible types |
+| **Intersection** | `type A & B`               | Combine type properties                      |                         |
+| **Function**     | `function(): type`         | Ensures parameters and return types are safe |                         |
+
+---
+ Perfect! Here's a clear and complete guide to **TypeScript Types** with:
+
+* ✅ Definition
+* 📌 Syntax
+* 🧪 Example
+
+Organized into key categories:
+
+---
+
+## 🌟 1. Primitive Types
+
+---
+
+### ✅ `string`
+
+* **Definition**: Represents textual data.
+* **Syntax**: `let variableName: string;`
+* **Example**:
+
+  ```ts
+  let userName: string = "Apurva";
+  ```
+
+---
+
+### ✅ `number`
+
+* **Definition**: Represents integers, floats, etc.
+* **Syntax**: `let variableName: number;`
+* **Example**:
+
+  ```ts
+  let userAge: number = 26;
+  ```
+
+---
+
+### ✅ `boolean`
+
+* **Definition**: Represents `true` or `false`.
+* **Syntax**: `let variableName: boolean;`
+* **Example**:
+
+  ```ts
+  let isLoggedIn: boolean = true;
+  ```
+
+---
+
+### ✅ `null` and `undefined`
+
+* **Definition**: Represents null or missing values.
+* **Syntax**:
+
+  ```ts
+  let a: null = null;
+  let b: undefined = undefined;
+  ```
+* **Example**:
+
+  ```ts
+  let middleName: null = null;
+  let phoneNumber: undefined = undefined;
+  ```
+
+---
+
+## 🎯 2. Special Types
+
+---
+
+### ✅ `any`
+
+* **Definition**: Disables type checking (use cautiously).
+* **Syntax**: `let variableName: any;`
+* **Example**:
+
+  ```ts
+  let value: any = "Hello";
+  value = 123; // valid
+  ```
+
+---
+
+### ✅ `unknown`
+
+* **Definition**: Like `any`, but safer — must check before use.
+* **Syntax**: `let variableName: unknown;`
+* **Example**:
+
+  ```ts
+  let data: unknown = "Hi";
+  if (typeof data === "string") {
+    console.log(data.toUpperCase());
+  }
+  ```
+
+---
+
+### ✅ `void`
+
+* **Definition**: Used when a function returns nothing.
+* **Syntax**: `function fn(): void {}`
+* **Example**:
+
+  ```ts
+  function logMessage(): void {
+    console.log("Logging...");
+  }
+  ```
+
+---
+
+### ✅ `never`
+
+* **Definition**: A function that never returns (throws error or infinite loop).
+* **Syntax**: `function fn(): never {}`
+* **Example**:
+
+  ```ts
+  function throwError(): never {
+    throw new Error("Something went wrong");
+  }
+  ```
+
+---
+
+## 🧱 3. Object Types
+
+---
+
+### ✅ `object`
+
+* **Definition**: Represents any non-primitive type.
+* **Syntax**: `let obj: object = {};`
+* **Example**:
+
+  ```ts
+  let person: object = { name: "Apurva", age: 26 };
+  ```
+
+---
+
+### ✅ `array`
+
+* **Definition**: List of values of the same type.
+* **Syntax**:
+
+  ```ts
+  let arr: number[] = [1, 2];
+  let arr2: Array<string> = ["a", "b"];
+  ```
+* **Example**:
+
+  ```ts
+  let numbers: number[] = [10, 20, 30];
+  let names: string[] = ["Apurva", "Kanchibhotla"];
+  ```
+
+---
+
+### ✅ `tuple`
+
+* **Definition**: Array with fixed length and types.
+* **Syntax**: `[type1, type2, ...]`
+* **Example**:
+
+  ```ts
+  let user: [string, number] = ["Apurva", 26];
+  ```
+
+---
+
+### ✅ `enum`
+
+* **Definition**: Defines a set of named constants.
+* **Syntax**:
+
+  ```ts
+  enum Name { ONE, TWO }
+  ```
+* **Example**:
+
+  ```ts
+  enum Role { Admin, User, Guest }
+  let userRole: Role = Role.Admin;
+  ```
+
+---
+
+## 🧰 4. Custom Types
+
+---
+
+### ✅ `type` (Type Alias)
+
+* **Definition**: Create your own type name.
+* **Syntax**:
+
+  ```ts
+  type ID = string | number;
+  ```
+* **Example**:
+
+  ```ts
+  type UserID = string | number;
+  let id: UserID = "abc123";
+  ```
+
+---
+
+### ✅ `interface`
+
+* **Definition**: Blueprint for object structure.
+* **Syntax**:
+
+  ```ts
+  interface Person {
+    name: string;
+    age: number;
+  }
+  ```
+* **Example**:
+
+  ```ts
+  interface Car {
+    model: string;
+    year: number;
+  }
+
+  const myCar: Car = { model: "Toyota", year: 2020 };
+  ```
+
+---
+
+## 🔁 5. Function Types
+
+---
+
+### ✅ Function with typed parameters & return
+
+* **Syntax**:
+
+  ```ts
+  function name(param: type): returnType {}
+  ```
+* **Example**:
+
+  ```ts
+  function add(a: number, b: number): number {
+    return a + b;
+  }
+  ```
+
+---
+
+## 🔄 6. Union & Intersection Types
+
+---
+
+### ✅ `union` type
+
+* **Definition**: Variable can have one of many types.
+* **Syntax**: `type A = string | number;`
+* **Example**:
+
+  ```ts
+  let data: string | number = 5;
+  data = "five";
+  ```
+
+---
+
+### ✅ `intersection` type
+
+* **Definition**: Combines properties of multiple types.
+* **Syntax**: `type A = X & Y;`
+* **Example**:
+
+  ```ts
+  type A = { name: string };
+  type B = { age: number };
+  type C = A & B;
+
+  let user: C = { name: "Apurva", age: 26 };
+  ```
